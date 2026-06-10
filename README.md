@@ -61,7 +61,7 @@ python3 collect_data.py --testcase_id {0,1,2,3,4}
 
 **Note:** If the simulation was run with the non-linear cost function, you must also include the `--ncost` flag here.
 
-The code create an csv file with the summary in the result file and create a boxplot figure for the testcase.
+The script creates a CSV summary in the results/ folder and a boxplot figure for the test case.
 
 ![Results summary example](results/profit_difference_boxplot_testcase_4_Dist_Uniform.png)
 -----
