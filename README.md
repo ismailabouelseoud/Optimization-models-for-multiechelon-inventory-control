@@ -61,9 +61,9 @@ python3 collect_data.py --testcase_id {0,1,2,3,4}
 
 **Note:** If the simulation was run with the non-linear cost function, you must also include the `--ncost` flag here.
 
-The code create an csv file with the summery in the result file and create a boxplot figure for the testcase.
+The code create an csv file with the summary in the result file and create a boxplot figure for the testcase.
 
-![Results summery example](results/profit_difference_boxplot_testcase_4_Dist_Uniform.png)
+![Results summary example](results/profit_difference_boxplot_testcase_4_Dist_Uniform.png)
 -----
 
 ## Implemented Policies
@@ -85,7 +85,7 @@ All policies are located in the `policies/` directory. Policies extended to use 
 
   * **`set_parameters.py`**: Generates the parameter sets for the five test cases.
   * **`simulate.py`**: The main script used to run simulations.
-  * **`collect_data.py`**: The script for postprocessing the results and creating a summery.
+  * **`collect_data.py`**: The script for postprocessing the results and creating a summary.
 -----
 
 ## Output Example
