@@ -100,6 +100,10 @@ class LPPolicyMILP(Policy):
         for i, j, t, k in product(idx_i, idx_j, idx_t, idx_k):
             width = self.seg_widths[k]
             model += s[(i, j, t, k)] <= width * y[(i, j, t, k)], f"seg_cap_{i}_{j}_{t}_{k}"
+            # Segment k must be FULL before segment k+1 is used. Without this the
+            # solver puts all units in the last, cheapest segment.
+            if k + 1 < K:
+                model += s[(i, j, t, k)] >= width * y[(i, j, t, k + 1)], f"seg_fill_{i}_{j}_{t}_{k}"
 
         # Monotonicity of y: y_k >= y_{k+1}
         for i, j, t in product(idx_i, idx_j, idx_t):

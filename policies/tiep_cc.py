@@ -52,7 +52,7 @@ class TIEPolicy_C(Policy):
                 raise ValueError("tc_u must be non-decreasing cumulative breakpoints.")
 
         tc_m = list(raw_tc_m)
-        expected_K = max(1, len(tc_u) - 1)
+        expected_K = len(tc_u)  # one marginal per breakpoint; the last segment is unlimited
         if len(tc_m) < expected_K:
             last_marginal = tc_m[-1] if tc_m else 1.0
             tc_m.extend([last_marginal] * (expected_K - len(tc_m)))
@@ -102,8 +102,7 @@ class TIEPolicy_C(Policy):
         current marginal cost, which is necessary for concave cost functions.
         """
         inv = np.array(x, dtype=float)
-        sold = np.minimum(inv, d)
-        inv -= sold
+        # The decision is made before demand is known, so d is not used here.
 
         z = np.zeros((self.L, self.L), dtype=int)
         

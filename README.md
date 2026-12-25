@@ -12,9 +12,9 @@ This repository contains the code implementation for a Master's thesis that buil
 > “Approximate Dynamic Programming for Lateral Transshipment Problems in Multi‑Location Inventory Systems”  
 > by Joern Meissner and Olga V. Senicheva
 
-The project first reproduces the results of the original paper. The primary extension of this work is the integration of **non-linear, concave cost functions** (`_cc` scripts) into the policies. This enhancement changes the policy structure from convex linear programming to non-convex MILP; however, this change allows the model to account for **economies of scale** in transshipment, aligning it more closely with real-world logistics.
+The project first implements the policies from the original paper. The primary extension of this work is the integration of **non-linear, concave cost functions** (`_cc` scripts) into the policies. This enhancement changes the policy structure from convex linear programming to non-convex MILP; however, this change allows the model to account for **economies of scale** in transshipment, aligning it more closely with real-world logistics.
 
-The codebase replicates the paper’s findings across five experimental setups: three for two-location systems and two for multi-location systems.
+The codebase covers five experimental setups: three for two-location systems and two for multi-location systems.
 
 ---
 
@@ -22,8 +22,8 @@ The codebase replicates the paper’s findings across five experimental setups: 
 
 Requirements
 
-- **Python**: 3.10+ (developed on 3.13.5)
-- **Dependencies**: numpy, scipy, matplotlib (see requirements.txt)
+- **Python**: 3.11+ (developed on 3.13.5)
+- **Dependencies**: numpy, scipy, pandas, matplotlib, seaborn, PuLP (see requirements.txt)
 
 Install dependencies:
 
@@ -63,7 +63,6 @@ python3 collect_data.py --testcase_id {0,1,2,3,4}
 
 The script creates a CSV summary in the results/ folder and a boxplot figure for the test case.
 
-![Results summary example](results/profit_difference_boxplot_testcase_4_Dist_Uniform.png)
 -----
 
 ## Implemented Policies

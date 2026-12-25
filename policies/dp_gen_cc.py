@@ -63,7 +63,7 @@ class DPGenPolicy_C(Policy):
         tc_m = list(raw_tc_m)
         # If tc_m length is one less than tc_u length it's consistent (K segments)
         # If shorter, extend last marginal; if longer, trim
-        expected_K = max(1, len(tc_u) - 1)
+        expected_K = len(tc_u)  # one marginal per breakpoint; the last segment is unlimited
         if len(tc_m) < expected_K:
             if len(tc_m) == 0:
                 tc_m = [1.0] * expected_K

@@ -37,10 +37,7 @@ class TIEPolicy(Policy):
         # Make a copy of inventory vector to avoid modifying input
         inv = np.array(x.copy())
 
-        # Determine units sold (fulfilled demand) = min(inventory, demand)
-        sold = np.minimum(inv, d)
-        # Update inventory after sales
-        inv -= sold
+        # The decision is made before demand is known, so d is not used here.
 
         # Initialize transshipment matrix to zeros
         z = np.zeros((self.L, self.L), dtype=int)

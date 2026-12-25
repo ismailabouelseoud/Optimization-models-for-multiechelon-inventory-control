@@ -89,9 +89,12 @@ class DPGenPolicy(Policy):
         # Backward induction over periods
         for t in reversed(range(self.T)):
             # All possible inventory levels per location
-            x_ranges = [range(self.S[i] + 1) for i in range(self.L)]
+            # (a location can hold more than its initial stock after a transshipment)
+            x_ranges = [range(max_inv + 1) for _ in range(self.L)]
             # Iterate every joint state x = (x1, x2, ..., xL)
             for x in itertools.product(*x_ranges):
+                if sum(x) > max_inv:
+                    continue
                 best_val = -np.inf
                 best_z = None
 

@@ -165,7 +165,7 @@ def gererate_set1(locations, base_p, base_h, mu_daily, T, demand_realizations):
         
         for c in [0.1, 0.5, 1.0]:
             demands = demand_realizations[L]
-            sampler = lambda t, d=demands: d[:, t]  # Capture current period
+            sampler = lambda t, n=L: np.random.poisson(mu_daily, size=n)  # new draw every call
             set_params.append({
                 'Distrbution':'Poission',
                 'L': L,
@@ -212,7 +212,7 @@ def gererate_set2(locations, base_p, base_h, mu_daily, T, demand_realizations):
 
         for config in S_configs:
             demands = demand_realizations[L]
-            sampler = lambda t, d=demands: d[:, t]  # Capture current period
+            sampler = lambda t, n=L: np.random.poisson(mu_daily, size=n)  # new draw every call
             set_params.append({
                 'Distrbution':'Poission',
                 'L': L,
@@ -291,7 +291,7 @@ def generate_set3(ri, rhos, pin, T, max_d):
                                     'S'   : [S1, S2],
                                     "ij"  : [i, j],
                                     'demand_sampler': make_negbinomial_demand_sampler(i, pin, j, pin),
-                                    'full_demand_matrix': negbinomial_demand_pmf(max_d[r], max_d[k], i, pin, j, pin),
+                                    'full_demand_matrix': negbinomial_demand_pmf(max_d[k], max_d[r], i, pin, j, pin),
                                     'expected_demand_matrix': np.vstack((np.full(T, mu1, dtype=float), np.full(T, mu2, dtype=float)))
                                 }
                                 set_params.append(params)
@@ -353,7 +353,7 @@ def generate_set4(poisson_lis, rhos, T, max_d):
                                     'S'   : [S1, S2],
                                     "ij"  : [i, j],
                                     'demand_sampler': make_poisson_demand_sampler(i, j),
-                                    'full_demand_matrix': poisson_demand_pmf(max_d[r], max_d[k], i, j),
+                                    'full_demand_matrix': poisson_demand_pmf(max_d[k], max_d[r], i, j),
                                     'expected_demand_matrix': np.vstack((np.full(T, mu1, dtype=float), np.full(T, mu2, dtype=float)))
                                 }
                                 set_params.append(params)

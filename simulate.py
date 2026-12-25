@@ -54,13 +54,14 @@ def simulate_policy_multi_location(policy_fn, params,id, N=1000,CC=False):
         x = params['S'].copy()
         total_profit = 0
         total_profit_opt = 0
-        di = params['demand_sampler']
+        # one demand path per replication, shared by the policy and the upper bound
+        path = [params['demand_sampler'](t) for t in range(T)]
         if id ==0:
             if CC:
                 OPT_solution=LPPolicyMILP(params)
             else:
                 OPT_solution=LPPolicy(params)
-            z_opt=OPT_solution(x, None, di)
+            z_opt=OPT_solution(x, None, lambda t: path[t])
 
 
 
@@ -69,7 +70,7 @@ def simulate_policy_multi_location(policy_fn, params,id, N=1000,CC=False):
             x_opt = params['S'].copy()
         for t in range(T):
             # Get transshipment decision from policy
-            d = di(t) 
+            d = path[t]
             z = policy_fn(x, t, d)
             
             profit, y = policy_fn.get_sim_results(params, x, z, d,CC)            
@@ -168,7 +169,7 @@ def simulate_policy_2_location(policy_fn, params,testcase_id,id, N=1000,CC=False
             profit, y = policy_fn.get_sim_results(params, x, z, d,CC)        
             total_profit += profit
             if id ==0 :
-                z_opt = OPT_solution(x, t, d)
+                z_opt = OPT_solution(x_opt, t, d)
                 profit_opt, y_opt = OPT_solution.get_sim_results(params, x_opt, z_opt, d, CC)
                 total_profit_opt += profit_opt
                 x_opt = [max(y_opt[i] - d[i], 0) for i in range(L)]
@@ -299,6 +300,8 @@ if __name__ == "__main__":
             msg_final += msg + "\n"
             print(msg)
 
+            random.seed(12345)      # reproducible training; differs from the evaluation seeds
+            np.random.seed(12345)
             policy_collector[name] = policy_factory[name](params[i])
             msg = f"Set {i}/{len(params)}. Initiating {name} policy end. Elaplsed time {time.time() - st} sec."
             print(msg)
