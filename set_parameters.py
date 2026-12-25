@@ -381,9 +381,9 @@ def generate_set5(uniform_lis, rhos, T):
             i = uniform_lis[k]
             j = uniform_lis[r]
             
-            # The standard deviation of a uniform distribution U(0, b) is b / sqrt(12)
-            mu1, sigma1 = i/2, np.sqrt((i-0)/np.sqrt(12))    
-            mu2, sigma2 = j/2, np.sqrt((j-0)/np.sqrt(12))
+            # Discrete uniform on {0,...,b}: mean b/2, variance ((b+1)^2 - 1)/12
+            mu1, sigma1 = i/2, np.sqrt(((i+1)**2 - 1)/12)    
+            mu2, sigma2 = j/2, np.sqrt(((j+1)**2 - 1)/12)
            
             #inventory up to a level eq 16 paper :
             # "Approximate dynamic programming for lateral transshipment problems in multi-location inventory systems. Joern Meissner and Olga V. Senicheva"

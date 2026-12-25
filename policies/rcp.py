@@ -35,8 +35,8 @@ class RCPolicy(Policy):
         # Phase 2: Reactive redistribution for empty locations
         for i in range(self.L):
             if x[i] == 0:
-                # Find candidate locations with positive stock
-                candidates = [j for j in range(self.L) if x[j] > 0]
+                # Candidate locations that still have stock left to ship
+                candidates = [j for j in range(self.L) if z[j][j] > 0]
                 
                 if candidates:
                     # Find nearest candidate using distance matrix

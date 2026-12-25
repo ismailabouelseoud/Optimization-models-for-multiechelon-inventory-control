@@ -51,6 +51,8 @@ python3 simulate.py --testcase_id {0,1,2,3,4} --force
 
 -----
 
+`results/two_location_expected_profit.csv` contains the exact expected profit of each policy for the two-location cases. Multi-location results are not included.
+
 ## Collecting Results
 
 To aggregate the results from simulation runs, use the `collect_data.py` script.
